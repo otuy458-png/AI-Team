@@ -1,0 +1,40 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Gom tệp
+        run: |
+          mkdir -p build/www build/scripts
+          pick() { f=$(find . -path ./build -prune -o -type f -name "$1" -print | head -1); [ -n "$f" ] || { echo "Thiếu tệp $1"; exit 1; }; cp "$f" "$2"; }
+          P=$(grep -rl '@capacitor/android' --include=package.json --exclude-dir=build . | head -1)
+          [ -n "$P" ] || { echo "Thiếu tệp app/package.json"; exit 1; }
+          cp "$P" build/package.json
+          pick capacitor.config.json build/capacitor.config.json
+          pick make_icons.py build/scripts/make_icons.py
+          pick index.html build/www/index.html
+          pick style.css build/www/style.css
+          pick app.js build/www/app.js
+      - name: Build APK
+        working-directory: build
+        run: |
+          python3 -m pip install --break-system-packages pillow
+          python3 scripts/make_icons.py
+          npm install
+          npx cap add android
+          npx capacitor-assets generate --android
+          cd android
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: RobloxAITeam-apk
+          path: build/android/app/build/outputs/apk/debug/app-debug.apk
