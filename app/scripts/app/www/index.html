@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src ws: wss:">
+  <title>Roblox AI Team</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">✦</div>
+    <div class="title"><h1>AI Team</h1><p id="conn">Chưa kết nối</p></div>
+    <button id="stop" class="stop" hidden>Dừng</button>
+  </header>
+
+  <div id="team" class="team"></div>
+
+  <main>
+    <section id="chat" class="view">
+      <div id="empty" class="empty">
+        <h2>Bạn muốn làm<br><em>game gì hôm nay?</em></h2>
+        <p>Cả đội sẽ lên kế hoạch và làm trực tiếp trong Roblox Studio.</p>
+        <button class="chip">Làm một obby 10 màn, có checkpoint</button>
+        <button class="chip">Thêm NPC bán hàng biết đi tuần</button>
+        <button class="chip">Kiểm tra và sửa lỗi trong game</button>
+      </div>
+      <div id="feed"></div>
+    </section>
+
+    <section id="settings" class="view" hidden>
+      <form id="form" class="card">
+        <h3>Kết nối máy tính</h3>
+        <label>Địa chỉ<input id="host" placeholder="192.168.1.10:8787" autocapitalize="off" required></label>
+        <label>Mã ghép nối<input id="token" type="password" autocapitalize="off" required></label>
+        <button class="primary">Kết nối</button>
+      </form>
+      <div class="card">
+        <label class="row"><span><b>Tự duyệt mọi thay đổi</b><small>Tắt: bạn xem và duyệt trước khi AI sửa game. Bật: AI chạy code Luau mà không hỏi.</small></span>
+          <input id="allow" type="checkbox" class="switch"></label>
+      </div>
+      <div id="roster"></div>
+    </section>
+  </main>
+
+  <form id="composer">
+    <textarea id="input" rows="1" placeholder="Mô tả ý tưởng của bạn…"></textarea>
+    <button aria-label="Gửi">➤</button>
+  </form>
+
+  <nav>
+    <button data-view="chat" class="on">✦ Đội làm việc</button>
+    <button data-view="settings">⚙ Cài đặt</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
