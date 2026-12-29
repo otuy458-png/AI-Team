@@ -1,0 +1,5 @@
+node_modules/
+.env
+app/android/
+*.apk
+__pycache__/
